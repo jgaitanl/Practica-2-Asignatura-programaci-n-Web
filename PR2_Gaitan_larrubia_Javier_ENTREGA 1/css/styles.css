@@ -1,0 +1,688 @@
+/* =====================================================
+   Hoja de estilos principal
+===================================================== */
+
+/* ---- Variables ---- */
+:root {
+    --primary:      #6c63ff;
+    --primary-dark: #4e46e0;
+    --secondary:    #ff6b9d;
+    --accent:       #00d4ff;
+    --bg:           #0f0e17;
+    --bg-card:      #1a1a2e;
+    --bg-surface:   #16213e;
+    --text:         #fffffe;
+    --text-muted:   #a7a9be;
+    --border:       #2a2a4a;
+    --success:      #2ecc71;
+    --warning:      #f39c12;
+    --danger:       #e74c3c;
+    --navbar-h:     64px;
+    --radius:       12px;
+    --radius-sm:    8px;
+    --shadow:       0 4px 20px rgba(0,0,0,0.4);
+    --transition:   0.25s ease;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+*, *::before, *::after { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a  { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+header { 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: var(--navbar-h);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.navbar-brand i { 
+    font-size: 1.6rem; 
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-links li > a,
+.navbar-links li > .dropbtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background var(--transition), color var(--transition);
+}
+
+.navbar-links li > a:hover,
+.navbar-links li > .dropbtn:hover {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--text);
+}
+
+.navbar-links li > a.active {
+    background: rgba(108, 99, 255, 0.2);
+    color: var(--primary);
+}
+
+/* Contadores en el menú */
+.counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0 5px;
+    line-height: 1;
+}
+
+/* Dropdown de usuario */
+.dropdown { 
+    position: relative; 
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    min-width: 160px;
+    overflow: hidden;
+    z-index: 200;
+}
+
+.dropdown-content.open { 
+    display: block; 
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: background var(--transition);
+}
+
+.dropdown-content a:hover { 
+    background: rgba(255,255,255,0.05); 
+}
+
+.dropdown-content .dropdown-header {
+    padding: 6px 14px 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+===================================================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+}
+
+/* =====================================================
+   LOADER / SPINNER
+===================================================== */
+.loader-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(108,99,255,0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { 
+    to { transform: rotate(360deg); } 
+}
+
+/* =====================================================
+   PÁGINAS DE AUTENTICACIÓN (Login / Registro)
+===================================================== */
+
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: radial-gradient(circle at top, #1f1b4d 0%, var(--bg) 55%);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+}
+
+.auth-container--wide {
+    max-width: 620px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(108, 99, 255, 0.18);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.form-group label i {
+    color: var(--primary);
+    margin-right: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.field-error,
+.error-msg {
+    color: var(--danger);
+    font-size: 0.82rem;
+}
+
+.error-msg {
+    background: rgba(231, 76, 60, 0.12);
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+}
+
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-small {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-weight: 700;
+    transition: background var(--transition), transform var(--transition), opacity var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-small {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+}
+
+/* =====================================================
+   SECCIÓN DE FILTROS
+===================================================== */
+
+.filters-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+}
+
+.filters-title {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    color: var(--text);
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text);
+    outline: none;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+/* =====================================================
+   GRID DE ANIME
+===================================================== */
+
+.page-title {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.anime-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), border var(--transition);
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.anime-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.anime-card-body {
+    padding: 14px;
+}
+
+.anime-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.anime-card-title:hover {
+    color: var(--primary);
+}
+
+.anime-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.anime-score {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.anime-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.genre-badge {
+    background: rgba(108, 99, 255, 0.18);
+    color: var(--primary);
+    border-radius: 50px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.anime-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.load-more-container button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   PÁGINA DE LISTAS
+===================================================== */
+
+.lists-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.list-tab {
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.list-tab.active {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.list-empty {
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   PÁGINA DE DETALLE
+===================================================== */
+
+.detail-card {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.detail-poster img {
+    width: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+.detail-info h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.detail-japanese-title {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.detail-synopsis {
+    margin: 20px 0;
+    color: var(--text-muted);
+}
+
+.detail-data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.detail-data-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+}
+
+.detail-data-item strong {
+    display: block;
+    color: var(--primary);
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+/* =====================================================
+   PÁGINA DE VIDEO
+===================================================== */
+
+.video-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.video-container h1 {
+    margin-bottom: 16px;
+}
+
+.video-container p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.video-container video {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: black;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        padding: 14px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .auth-container,
+    .auth-container--wide {
+        max-width: 100%;
+        padding: 26px;
+    }
+
+    .detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .anime-card img {
+        height: 260px;
+    }
+}
